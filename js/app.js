@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id), KEY="codementor2";
-const MODES={sin:"Sin IA",libre:"IA libre (simulada)",soc:"IA socrática"};
+const MODES={sin:"Sin IA",soc:"Con IA"};
 const fresh=()=>({mode:null,id:"P"+Math.floor(1000+Math.random()*9000),S:{}});
 let D;try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 D=D||fresh();
@@ -26,14 +26,13 @@ function load(){
 }
 function draw(){
   const r=R[$("ex").value], sol=r[$("lang").value][1], names=["Pista","Pregunta guía","Explicación","Solución"];
-  $("rule").textContent={sin:"En este modo trabajas sin ayuda.",libre:"Puedes ver la solución cuando quieras.",soc:"Modifica tu código antes de pedir el siguiente nivel."}[D.mode];
+  $("rule").textContent={sin:"En este modo trabajas sin ayuda.",soc:"Modifica tu código antes de pedir el siguiente nivel."}[D.mode];
   $("hints").textContent="";
   const show=(t,x)=>{const d=document.createElement("div");d.className="hint";d.textContent=t+":\n"+x;$("hints").append(d)};
   if(D.mode==="soc")for(let i=0;i<s.n;i++)show(names[i],s.ia?.[i]||(i<3?r.h[i]:sol));
-  if(D.mode==="libre"&&s.n)show("Solución",sol);
   $("help").hidden=D.mode==="sin";
   $("help").disabled=s.n>=4;
-  $("help").textContent=s.n>=4?"Sin más niveles":D.mode==="libre"?"Ver solución":"Pedir "+names[s.n].toLowerCase();
+  $("help").textContent=s.n>=4?"Sin más niveles":"Pedir "+names[s.n].toLowerCase();
   stats();
 }
 const own=v=>v.typed+v.pasted?Math.round(v.typed*100/(v.typed+v.pasted)):0;
@@ -66,8 +65,7 @@ $("check").onclick=()=>{
   $("quality").textContent=`Complejidad aproximada ${a.cc}. ${a.w.join(" ")||"Sin advertencias básicas."} No comprueba si el resultado es correcto.`;save();
 };
 $("help").onclick=async()=>{
-  if(D.mode==="libre")s.n=4;
-  else{
+  {
     const now=s.code.replace(/\s/g,"");
     if(now===(s.last??start().replace(/\s/g,""))){$("msg").textContent="Primero intenta algo en tu código.";return}
     s.last=now;
@@ -127,9 +125,12 @@ $("csv").onclick=()=>{
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.join("\n")],{type:"text/csv"}));a.download=D.id+".csv";a.click();
 };
 $("wipe").onclick=()=>{if(confirm("¿Borrar todos los datos de esta sesión?")){D=fresh();save();location.reload()}};
-$("ok").onchange=e=>$("start").disabled=!e.target.checked;
-$("start").onclick=()=>{D.mode=Object.keys(MODES)[Math.floor(Math.random()*3)];save();open_()};
-if(D.mode)open_();
+const elegido=()=>document.querySelector("input[name=modo]:checked")?.value;
+const listoParaEmpezar=()=>$("start").disabled=!($("ok").checked&&elegido());
+$("ok").onchange=listoParaEmpezar;
+document.querySelectorAll("input[name=modo]").forEach(x=>x.onchange=listoParaEmpezar);
+$("start").onclick=()=>{D.mode=elegido();save();open_()};
+if(MODES[D.mode])open_();
 // Ejecutar Python (Pyodide en un worker, con límite de tiempo)
 const WK=`importScripts("https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js");
 const listo=loadPyodide();

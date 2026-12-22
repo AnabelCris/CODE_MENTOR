@@ -14,3 +14,4 @@ base de datos, pretest/postest, panel por grupos.
 El control es parcial: no bloquea otras pestañas ni el celular (usar Safe Exam Browser).
 
 v5: retos por dificultad (fácil, media, difícil) con filtro, etiqueta de color y columna en el CSV.
+v6: el estudiante elige trabajar con o sin IA (ya no hay asignación al azar).
