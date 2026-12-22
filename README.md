@@ -15,3 +15,5 @@ El control es parcial: no bloquea otras pestañas ni el celular (usar Safe Exam 
 
 v5: retos por dificultad (fácil, media, difícil) con filtro, etiqueta de color y columna en el CSV.
 v6: el estudiante elige trabajar con o sin IA (ya no hay asignación al azar).
+v7: botón para ver la solución en modo sin IA (queda registrado) y errores de Python más cortos.
+v8: comprobación automática (Python, JavaScript, HTML), progreso, editor con líneas y sangría, nuevo diseño y límite del tutor.

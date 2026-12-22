@@ -26,14 +26,17 @@ function load(){
 }
 function draw(){
   const r=R[$("ex").value], sol=r[$("lang").value][1], names=["Pista","Pregunta guía","Explicación","Solución"];
-  $("rule").textContent={sin:"En este modo trabajas sin ayuda.",soc:"Modifica tu código antes de pedir el siguiente nivel."}[D.mode];
+  $("rule").textContent={sin:"Trabajas sin IA. Si te trabas, intenta algo primero y luego puedes ver la solución.",soc:"Modifica tu código antes de pedir el siguiente nivel."}[D.mode];
   $("hints").textContent="";
   const show=(t,x)=>{const d=document.createElement("div");d.className="hint";d.textContent=t+":\n"+x;$("hints").append(d)};
   if(D.mode==="soc")for(let i=0;i<s.n;i++)show(names[i],s.ia?.[i]||(i<3?r.h[i]:sol));
+  if(D.mode==="sin"&&s.sol)show("Solución",sol);
+  $("giveup").hidden=D.mode!=="sin"||!!s.sol;
   $("help").hidden=D.mode==="sin";
   $("help").disabled=s.n>=4;
   $("help").textContent=s.n>=4?"Sin más niveles":"Pedir "+names[s.n].toLowerCase();
   stats();
+  if(typeof decorar==="function")decorar();
 }
 const own=v=>v.typed+v.pasted?Math.round(v.typed*100/(v.typed+v.pasted)):0;
 function stats(){
@@ -84,6 +87,11 @@ $("help").onclick=async()=>{
   }
   $("msg").textContent="";draw();
 };
+$("giveup").onclick=()=>{
+  if(s.code.replace(/\s/g,"")===start().replace(/\s/g,"")){$("msg").textContent="Primero intenta algo en tu código.";return}
+  if(!confirm("¿Seguro que quieres ver la solución? Quedará registrado."))return;
+  s.sol=1;$("msg").textContent="";draw();
+};
 $("code").oninput=e=>{
   s.code=e.target.value;
   if(e.inputType==="insertText"||e.inputType==="insertLineBreak")s.typed+=e.data?e.data.length:1;
@@ -120,8 +128,8 @@ $("tabW").onclick=()=>tab(false);$("tabP").onclick=()=>tab(true);
 $("lang").onchange=()=>{fill();load()};$("ex").onchange=load;$("dif").onchange=()=>{fill();load()};
 $("reset").onclick=()=>{s.code=start();$("code").value=s.code;save()};
 $("csv").onclick=()=>{
-  const rows=["participante,modo,lenguaje,reto,dificultad,segundos,nivel_ayuda,escritos,pegados,salidas,segundos_fuera,salidas_pantalla,revisiones,advertencias_inicio,advertencias_fin,complejidad"];
-  for(const[key,v]of Object.entries(D.S))rows.push([D.id,D.mode,...title(key),v.seg,v.n,v.typed,v.pasted,v.exits,v.out,v.fs,v.checks,v.first??"",v.warn??"",v.cc??""].join(","));
+  const rows=["participante,modo,lenguaje,reto,dificultad,segundos,nivel_ayuda,escritos,pegados,salidas,segundos_fuera,salidas_pantalla,revisiones,advertencias_inicio,advertencias_fin,complejidad,vio_solucion,resuelto,comprobaciones"];
+  for(const[key,v]of Object.entries(D.S))rows.push([D.id,D.mode,...title(key),v.seg,v.n,v.typed,v.pasted,v.exits,v.out,v.fs,v.checks,v.first??"",v.warn??"",v.cc??"",v.sol||0,v.ok||0,v.tries||0].join(","));
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.join("\n")],{type:"text/csv"}));a.download=D.id+".csv";a.click();
 };
 $("wipe").onclick=()=>{if(confirm("¿Borrar todos los datos de esta sesión?")){D=fresh();save();location.reload()}};
@@ -136,7 +144,7 @@ const WK=`importScripts("https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.j
 const listo=loadPyodide();
 onmessage=async e=>{const py=await listo;let out="";py.setStdout({batched:t=>out+=t+"\\n"});py.setStderr({batched:t=>out+=t+"\\n"});
 postMessage({go:1});
-try{await py.runPythonAsync(e.data,{globals:py.toPy({})})}catch(err){out+=err.message}
+try{await py.runPythonAsync(e.data,{globals:py.toPy({})})}catch(err){const i=err.message.indexOf('File "<exec>"');out+=i<0?err.message:err.message.slice(i)}
 postMessage({out:out||"(sin salida: usa print para ver resultados)"})}`;
 let w,timer;
 $("run").onclick=()=>{

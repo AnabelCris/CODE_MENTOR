@@ -15,3 +15,13 @@ textarea{width:100%;height:300px;font:14px/1.5 monospace;padding:10px;border-rad
 .bar{display:flex;gap:8px;align-items:center;margin:4px 0}.bar span{width:150px}.bar i{height:12px;background:var(--ac);border-radius:4px}
 
 .badge{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:600;color:#fff}.badge.f{background:#15803d}.badge.m{background:#b45309}.badge.d{background:#b91c1c}
+/* v8: diseño */
+header{background:linear-gradient(120deg,#4338ca,#7c3aed);padding:18px 24px}
+section{box-shadow:0 4px 18px #0000001f}
+button,select{border-color:var(--br);background:var(--card);color:inherit;transition:.15s}
+button:hover:not(:disabled){border-color:var(--ac);transform:translateY(-1px)}
+#test,#start,#help{background:var(--ac);color:#fff;border-color:var(--ac)}
+.ed{display:flex;background:#0f111a;border:1px solid var(--br);border-radius:10px;overflow:hidden;height:320px}
+.ed pre{margin:0;padding:10px 8px;min-width:40px;text-align:right;color:#6b7280;font:14px/21px monospace;overflow:hidden}
+.ed textarea{flex:1;min-width:0;height:100%;border:0;border-radius:0;resize:none;background:transparent;color:#e5e7eb;font:14px/21px monospace;white-space:pre}
+progress{width:100%;height:10px;accent-color:#22c55e}
