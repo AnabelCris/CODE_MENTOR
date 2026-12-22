@@ -2,15 +2,15 @@
 <header><h1>CodeMentor AI</h1><p>Aprende a programar con IA, sin que la IA piense por ti.</p></header>
 <main>
 <section id="consent"><h2>Antes de empezar</h2>
-<p>Se registrará en este navegador: tiempo, ayudas usadas, texto pegado, salidas de pestaña y de pantalla completa. Estos eventos son indicadores, no pruebas de trampa. Se te asignará al azar un modo de trabajo.</p>
+<p>Se registrará en este navegador: tiempo, ayudas usadas, texto pegado, salidas de pestaña y de pantalla completa. Estos eventos son indicadores, no pruebas de trampa. Se te asignará al azar un modo de trabajo. En el modo socrático, tu código se envía a Google Gemini para generar las ayudas; en la capa gratuita Google puede usarlo para mejorar sus productos.</p>
 <label><input type="checkbox" id="ok"> Acepto participar</label> <button id="start" disabled>Comenzar</button></section>
 <div id="app" hidden>
 <nav><button id="tabW">Sesión de trabajo</button><button id="tabP">Panel de métricas</button><button id="full">Pantalla completa</button><span id="mode"></span></nav>
 <p id="warn" role="status"></p>
 <div id="work">
-<section><select id="lang" aria-label="Lenguaje"><option value="py">Python</option><option value="java">Java</option></select> <select id="ex" aria-label="Reto"></select><p id="desc"></p></section>
+<section><select id="lang" aria-label="Lenguaje"><option value="py">Python</option><option value="java">Java</option></select> <label>Dificultad <select id="dif"><option value="">Todas</option><option value="f">Fácil</option><option value="m">Media</option><option value="d">Difícil</option></select></label> <select id="ex" aria-label="Reto"></select> <span id="badge" class="badge"></span><p id="desc"></p></section>
 <div class="grid">
-<section><h2>Editor</h2><textarea id="code" spellcheck="false" aria-label="Editor"></textarea><p><button id="check">Revisar calidad</button> <button id="reset">Reiniciar</button></p><p id="quality"></p></section>
+<section><h2>Editor</h2><textarea id="code" spellcheck="false" aria-label="Editor"></textarea><p><button id="run">Ejecutar / ver</button> <button id="check">Revisar calidad</button> <button id="reset">Reiniciar</button></p><pre id="out" class="hint"></pre><iframe id="view" sandbox="" title="Vista HTML" hidden style="width:100%;height:220px;background:#fff"></iframe><p id="quality"></p></section>
 <section><h2>Tutor</h2><p id="rule"></p><button id="help"></button><p id="msg" role="status"></p><div id="hints"></div></section>
 </div><section id="stats"></section></div>
 <div id="panel" hidden><section><h2>Tu progreso</h2><div id="charts"></div><button id="csv">Exportar CSV</button> <button id="wipe">Nueva sesión (borra datos)</button></section></div>
