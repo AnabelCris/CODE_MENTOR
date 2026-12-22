@@ -1,0 +1,18 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CodeMentor AI</title><link rel="stylesheet" href="css/estilos.css"></head><body>
+<header><h1>CodeMentor AI</h1><p>Aprende a programar con IA, sin que la IA piense por ti.</p></header>
+<main>
+<section id="consent"><h2>Antes de empezar</h2>
+<p>Se registrará en este navegador: tiempo, ayudas usadas, texto pegado, salidas de pestaña y de pantalla completa. Estos eventos son indicadores, no pruebas de trampa. Se te asignará al azar un modo de trabajo.</p>
+<label><input type="checkbox" id="ok"> Acepto participar</label> <button id="start" disabled>Comenzar</button></section>
+<div id="app" hidden>
+<nav><button id="tabW">Sesión de trabajo</button><button id="tabP">Panel de métricas</button><button id="full">Pantalla completa</button><span id="mode"></span></nav>
+<p id="warn" role="status"></p>
+<div id="work">
+<section><select id="lang" aria-label="Lenguaje"><option value="py">Python</option><option value="java">Java</option></select> <select id="ex" aria-label="Reto"></select><p id="desc"></p></section>
+<div class="grid">
+<section><h2>Editor</h2><textarea id="code" spellcheck="false" aria-label="Editor"></textarea><p><button id="check">Revisar calidad</button> <button id="reset">Reiniciar</button></p><p id="quality"></p></section>
+<section><h2>Tutor</h2><p id="rule"></p><button id="help"></button><p id="msg" role="status"></p><div id="hints"></div></section>
+</div><section id="stats"></section></div>
+<div id="panel" hidden><section><h2>Tu progreso</h2><div id="charts"></div><button id="csv">Exportar CSV</button> <button id="wipe">Nueva sesión (borra datos)</button></section></div>
+</div></main>
+<script src="js/retos.js"></script><script src="js/app.js"></script></body></html>
